@@ -1,5 +1,7 @@
 # WeChat WebOT Adapter Guide for AstrBot
 
+English | [简体中文](./guide.zh.md) · [Back to README](../README.md)
+
 This guide covers configuring and operating the third-party `astrbot-wechat-webot` plugin with [WeChat WebOT](https://wechatwe.bot). For platform setup, API key issuance, and the full `webot.stream.v1` specification, see [https://docs.wechatwe.bot](https://docs.wechatwe.bot).
 
 ## 1. Prerequisites

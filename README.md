@@ -1,5 +1,7 @@
 # astrbot-wechat-webot
 
+English | [简体中文](./README.zh.md)
+
 Third-party [AstrBot](https://github.com/AstrBotDevs/AstrBot) platform adapter plugin for [WeChat WebOT](https://wechatwe.bot) built on the public `webot.stream.v1` WebSocket + RPC protocol.
 
 > Official documentation: [https://docs.wechatwe.bot](https://docs.wechatwe.bot)
@@ -47,37 +49,7 @@ uv run pytest -v
 | `poll_interval_ms` | `1500` | Poll interval for async send operations |
 | `poll_max_attempts` | `20` | Max poll attempts before raising `DeliveryUncertainError` |
 
-See [docs/guide.md](docs/guide.md) for setup guides, DM/group rules, media RPCs, and troubleshooting (`401`, `403`, `409`, `UNKNOWN`).
-
----
-
-## 中文说明
-
-`astrbot-wechat-webot` 是面向 [WeChat WebOT](https://wechatwe.bot) 的第三方 [AstrBot](https://github.com/AstrBotDevs/AstrBot) 平台适配器插件，基于公开的 `webot.stream.v1` 协议实现。
-
-> 官方文档：[https://docs.wechatwe.bot](https://docs.wechatwe.bot)
-> 产品主页：[https://wechatwe.bot](https://wechatwe.bot)
-
-### 核心特性
-
-- **两步式 `webot.stream.v1` 连接**：先通过 HTTP `POST` 使用 Bearer `apiKey` 换取一次性 ticket，再以子协议 `webot.stream.v1` 和请求头 `X-Webot-Stream-Ticket` 建立 WebSocket 连接。
-- **可靠消息确认**：完整支持 `hello`、`ping`/`pong`、`event` -> 入队投递 -> `ack` -> `acked`，并按 `eventId` / `serverId` 去重。
-- **安全发送重试**：发送处于 `QUEUED` / `MAY_HAVE_SENT` / `UNKNOWN` 时使用**同一个 `operationId`** 轮询状态，绝不重复生成新 ID；超过最大次数后抛出 `DeliveryUncertainError`。
-- **完整媒体与群聊能力**：支持文本、`@` 提醒、引用回复、图片、语音、视频（分片上传）、文件（分片上传）以及群聊 `@`/引用触发门控。
-- **智能重连与致命错误停机**：可重试断线时退避并使用新 ticket 重连；遇到 `401`/`403`/`409` 等不可重试错误时立即停止重连并暴露错误。
-- **支持云端与本地模式**：可连接云端 `https://api.wechatwe.bot` 或本地 `http://127.0.0.1:28781`。
-
-### 安装与测试
-
-将仓库放入 AstrBot 的 `data/plugins/astrbot-wechat-webot` 目录并安装依赖即可使用。本地开发运行测试：
-
-```bash
-uv venv
-uv pip install -e ".[dev]"
-uv run pytest -v
-```
-
-完整配置、媒体说明及 `401` / `403` / `409` / `UNKNOWN` 排障指南请查阅 [docs/guide.md](docs/guide.md)。
+See [docs/guide.md](./docs/guide.md) for setup guides, DM/group rules, media RPCs, and troubleshooting (`401`, `403`, `409`, `UNKNOWN`).
 
 ## License
 
