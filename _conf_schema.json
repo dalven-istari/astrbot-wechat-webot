@@ -1,0 +1,50 @@
+{
+  "base_url": {
+    "description": "WeChat WebOT API base URL (cloud: https://api.wechatwe.bot, local: http://127.0.0.1:28781)",
+    "type": "string",
+    "default": "https://api.wechatwe.bot",
+    "hint": "Use https://api.wechatwe.bot for WeChat WebOT Cloud or http://127.0.0.1:28781 for a local endpoint."
+  },
+  "api_key": {
+    "description": "WeChat WebOT API key used for Bearer ticket exchange",
+    "type": "string",
+    "default": "",
+    "obvious_hint": true,
+    "hint": "Bearer token with access to the target deviceId and accountId."
+  },
+  "device_id": {
+    "description": "WeChat WebOT deviceId",
+    "type": "string",
+    "default": ""
+  },
+  "account_id": {
+    "description": "WeChat accountId bound to the target device",
+    "type": "string",
+    "default": ""
+  },
+  "consumer_id": {
+    "description": "Stable stream consumer identifier (16-64 chars, ^[A-Za-z0-9_-]{16,64}$). Leave empty to auto-generate.",
+    "type": "string",
+    "default": ""
+  },
+  "group_require_mention": {
+    "description": "Require @mention (or reply to the bot) in @chatroom group messages",
+    "type": "bool",
+    "default": true
+  },
+  "subscriptions": {
+    "description": "Stream subscription topics",
+    "type": "list",
+    "default": ["MESSAGE"]
+  },
+  "poll_interval_ms": {
+    "description": "Polling interval in milliseconds when checking send operation status",
+    "type": "int",
+    "default": 1500
+  },
+  "poll_max_attempts": {
+    "description": "Maximum polling attempts before raising DeliveryUncertainError on UNKNOWN",
+    "type": "int",
+    "default": 20
+  }
+}

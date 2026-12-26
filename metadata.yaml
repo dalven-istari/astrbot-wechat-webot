@@ -1,0 +1,6 @@
+name: astrbot_plugin_wechat_webot
+desc: AstrBot platform adapter for WeChat WebOT using the public webot.stream.v1 protocol.
+version: "0.1.0"
+author: Dalven Istari
+repo: https://github.com/dalven-istari/astrbot-wechat-webot
+category: platform_adapter
